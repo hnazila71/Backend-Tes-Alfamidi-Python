@@ -1,0 +1,20 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from typing import List # Import List untuk response
+
+from ..database import get_db
+from ..controllers import order_controller
+from ..schemas import order_schema
+
+# Membuat instance router
+router = APIRouter(
+    prefix="/orders",      # Semua endpoint di sini akan diawali /orders
+    tags=["Proses Order"]  # Grup untuk dokumentasi API
+)
+
+# Endpoint untuk memicu proses order barang
+@router.post("/process", response_model=List[order_schema.Order])
+def process_new_orders(order_data: order_schema.OrderProcess, db: Session = Depends(get_db)):
+    # Panggil controller untuk melakukan semua logika
+    created_orders = order_controller.process_order(db=db, order_data=order_data)
+    return created_orders
