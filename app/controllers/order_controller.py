@@ -1,4 +1,5 @@
 import datetime
+import uuid
 from sqlalchemy.orm import Session
 
 from ..models import product_model, order_model
@@ -15,10 +16,11 @@ def process_order(db: Session, order_data: order_schema.OrderProcess):
     if not products_to_order:
         return []
 
-    # 2. Buat NO_FAKTUR yang unik untuk proses ini
-    # Contoh format: ORD-YYYYMMDD-HHMMSS
-    timestamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    no_faktur = f"ORD-{timestamp}"
+    # 2. Buat NO_FAKTUR yang unik menggunakan UUID untuk menghindari duplikat
+    # Format: ORD-YYYYMMDD-UUID
+    timestamp = datetime.datetime.now().strftime("%Y%m%d")
+    unique_id = str(uuid.uuid4())[:8]  # Ambil 8 karakter pertama dari UUID
+    no_faktur = f"ORD-{timestamp}-{unique_id}"
 
     new_orders = []
     # 3. Loop setiap produk dan buat record order-nya
