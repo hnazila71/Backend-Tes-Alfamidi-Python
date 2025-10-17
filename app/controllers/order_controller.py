@@ -72,3 +72,23 @@ def get_orders_by_no_faktur(db: Session, no_faktur: str):
         }
         results.append(order_detail)
     return results
+
+# ... (fungsi lain yang sudah ada)
+
+# Fungsi untuk Laporan Order Barang
+def get_all_orders(db: Session, skip: int = 0, limit: int = 100):
+    orders = db.query(order_model.Order).offset(skip).limit(limit).all()
+    
+    results = []
+    for order in orders:
+        product = db.query(product_model.Product).filter(product_model.Product.PLU == order.PLU).first()
+        order_report_item = {
+            "NO_FAKTUR": order.NO_FAKTUR,
+            "TGL_ORDER": order.TGL_ORDER,
+            "PLU": order.PLU,
+            "DESCP": product.DESCP if product else "N/A",
+            "QTY": order.QTY,
+            "HARGA": order.HARGA,
+        }
+        results.append(order_report_item)
+    return results

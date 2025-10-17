@@ -28,3 +28,8 @@ def get_order_details_by_no_faktur(no_faktur: str, db: Session = Depends(get_db)
             detail=f"Tidak ada order yang ditemukan untuk No Faktur {no_faktur}"
         )
     return orders
+
+@router.get("/", response_model=List[order_schema.OrderReport])
+def get_all_orders_report(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
+    orders = order_controller.get_all_orders(db, skip=skip, limit=limit)
+    return orders

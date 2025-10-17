@@ -6,7 +6,7 @@ from .database import engine, Base
 from .models import product_model, koreksi_model, order_model, receive_model
 
 # 3. Impor semua router Anda
-from .api import product_router, koreksi_router, order_router, receive_router
+from .api import product_router, koreksi_router, order_router, receive_router, receive_report_router
 
 # 4. Panggil create_all HANYA SATU KALI. 
 # Ini akan membuat semua tabel yang terdaftar di Base dalam satu perintah.
@@ -24,6 +24,7 @@ app.include_router(product_router.router, prefix="/api/v1")
 app.include_router(koreksi_router.router, prefix="/api/v1")
 app.include_router(order_router.router, prefix="/api/v1")
 app.include_router(receive_router.router, prefix="/api/v1")
+app.include_router(receive_report_router.router, prefix="/api/v1")
 
 @app.get("/")
 def read_root():

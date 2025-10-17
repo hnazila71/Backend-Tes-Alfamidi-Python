@@ -1,8 +1,7 @@
 from sqlalchemy import Column, Integer, String, Date, func, ForeignKey
 from ..database import Base
 
-# Ganti nama class dari 'Receive' menjadi 'Order'
-class Order(Base): 
+class Order(Base): # <-- SUDAH DIPERBAIKI
     __tablename__ = "TB_TR_ORDER"
 
     NO_FAKTUR = Column(String, primary_key=True, index=True)
