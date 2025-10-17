@@ -18,3 +18,13 @@ def process_new_orders(order_data: order_schema.OrderProcess, db: Session = Depe
     # Panggil controller untuk melakukan semua logika
     created_orders = order_controller.process_order(db=db, order_data=order_data)
     return created_orders
+
+@router.get("/{no_faktur}", response_model=List[order_schema.OrderDetail])
+def get_order_details_by_no_faktur(no_faktur: str, db: Session = Depends(get_db)):
+    orders = order_controller.get_orders_by_no_faktur(db, no_faktur=no_faktur)
+    if not orders:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Tidak ada order yang ditemukan untuk No Faktur {no_faktur}"
+        )
+    return orders

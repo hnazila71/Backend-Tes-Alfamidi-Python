@@ -1,14 +1,14 @@
-from sqlalchemy import Column, Integer, String, Date, func, ForeignKey, UniqueConstraint
+from sqlalchemy import Column, Integer, String, Date, func, ForeignKey
 from ..database import Base
 
-class Order(Base):
+# Ganti nama class dari 'Receive' menjadi 'Order'
+class Order(Base): 
     __tablename__ = "TB_TR_ORDER"
 
-    id = Column(Integer, primary_key=True, index=True)
-    NO_FAKTUR = Column(String, unique=True, index=True)  # Tambah unique=True
+    NO_FAKTUR = Column(String, primary_key=True, index=True)
     TGL_ORDER = Column(Date)
-    PLU = Column(Integer, ForeignKey("TB_MS_PRODUK.PLU"))
+    PLU = Column(Integer, ForeignKey("TB_MS_PRODUK.PLU"), primary_key=True)
     QTY = Column(Integer)
     HARGA = Column(Integer)
-    STATUS_REC = Column(String, default='P')  # P=Pending, T=Telah diterima
+    STATUS_REC = Column(String(1), default='F')
     TANGGAL_BUAT = Column(Date, default=func.now())

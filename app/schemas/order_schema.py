@@ -18,3 +18,6 @@ class Order(BaseModel):
     # Konfigurasi agar bisa membaca data dari objek SQLAlchemy
     class Config:
         from_attributes = True
+        
+class OrderDetail(Order): # Mewarisi field dari schema Order
+    DESCP: str
