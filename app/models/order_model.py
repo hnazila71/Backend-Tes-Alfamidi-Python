@@ -1,8 +1,9 @@
 from sqlalchemy import Column, Integer, String, Date, func, ForeignKey
 from ..database import Base
 
-class Order(Base): # <-- SUDAH DIPERBAIKI
+class Order(Base):
     __tablename__ = "TB_TR_ORDER"
+
 
     NO_FAKTUR = Column(String, primary_key=True, index=True)
     TGL_ORDER = Column(Date)
