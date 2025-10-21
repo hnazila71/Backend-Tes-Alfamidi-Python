@@ -9,6 +9,9 @@ def get_product_by_plu(db: Session, plu: int):
     # Query ke database untuk mencari produk dengan PLU yang cocok
     return db.query(product_model.Product).filter(product_model.Product.PLU == plu).first()
 
+def get_all_products(db: Session, skip: int = 0, limit: int = 100):
+    return db.query(product_model.Product).offset(skip).limit(limit).all()
+    
 # Fungsi untuk membuat produk baru
 def create_product(db: Session, product: product_schema.ProductCreate):
     # Cek dulu apakah produk dengan PLU yang sama sudah ada
